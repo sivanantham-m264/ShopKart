@@ -1,0 +1,51 @@
+body{
+    padding-top: 60px;
+}
+
+.carousel-item img{
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.old_price{
+    font-weight: 700 !important;
+    color: red !important;
+    text-decoration-color: red !important;
+}
+
+.old_price s{
+    color: red !important;
+    text-decoration-color: red !important;
+}
+
+.new_price{
+    font-weight: 700 !important;
+    background-color: green !important;
+    color: white !important;
+    padding: 2px 6px !important;
+    border-radius: 5px !important;
+    display: inline-block;
+}
+
+.pic-box{
+    position: relative;
+}
+
+.pic-box img{
+    width: 100%;
+}
+
+.hot{
+    background-color: orangered;
+    color: white;
+    width: 50px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    z-index: 10;
+}

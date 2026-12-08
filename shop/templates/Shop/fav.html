@@ -1,0 +1,73 @@
+{% extends 'Shop/layouts/main.html' %}
+
+{% block title %}
+Favourite
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+
+            <h3 class="mb-4">My Favourite Products</h3>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th width="150">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in fav %}
+                    <tr>
+                        <td>
+                            <img src="{{ item.product.product_image.url }}"
+                                 height="75"
+                                 width="75"
+                                 class="img-fluid rounded">
+                        </td>
+
+                        <td>{{ item.product.name }}</td>
+
+                        <td>
+                            ₹ {{ item.product.selling_price | stringformat:'d' }}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'remove_fav' item.id %}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure you want to remove this item from Favourite?')">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            No favourite items found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
